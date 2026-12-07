@@ -53,7 +53,7 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 - The **26-35** age group spends the most of any age band.
 - **London, the West Midlands and the South East** have the highest sales.
 - **Food, Clothing & Apparel, Electronics & Gadgets and Footwear** are the top product categories.
-- Unmarried women aged 26-35 are the largest customer segment (about 17% of revenue, versus about 12% for married women of the same age), mainly buying Food, Footwear and Clothing & Apparel. \_(`Marital_Status` 0 = Unmarried, 1 = Married(assumed)).
+- Unmarried women aged 26-35 are the largest customer segment (about 17% of revenue, versus about 12% for married women of the same age), mainly buying Food, Footwear and Clothing & Apparel. (`Marital_Status` 0 = Unmarried, 1 = Married(assumed)).
 - **IT, Healthcare, Aviation and Banking** are the top four occupations by revenue (13.9%, 12.3%, 11.9% and 10.1%).
 
 ## Conclusion
