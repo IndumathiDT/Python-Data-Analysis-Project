@@ -64,7 +64,7 @@ Women drive most sales, and the 26-35 age group spends the most. Unmarried women
 
 ```bash
 git clone https://github.com/IndumathiDT/Python-Data-Analysis-Project.git
-cd Python-Data-Analysis-Project/Christmas_Sales_Data
+cd Python-Data-Analysis-Project
 pip install jupyter pandas matplotlib seaborn
 jupyter notebook
 ```
@@ -75,4 +75,3 @@ Then open the notebook and run the cells from top to bottom (**Kernel > Restart 
 
 - Add a time-based analysis if order dates become available
 - Build a simple dashboard for the main charts
-- Test whether the spending differences between segments are statistically significant
