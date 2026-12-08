@@ -16,7 +16,7 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 | `Customer_Name`    | Customer first name                                                                          |
 | `Product_ID`       | Unique product ID                                                                            |
 | `Gender`           | Female / Male                                                                                |
-| `Age_Group`        | Age band (0-17, 18-25, 26-35, 36-45, 46-50, 51-55, 55+)                                      |
+| `Age Group`        | Age band (0-17, 18-25, 26-35, 36-45, 46-50, 51-55, 55+)                                      |
 | `Age`              | Customer age                                                                                 |
 | `Marital_Status`   | Coded 0 / 1 (assumed 0 = Unmarried, 1 = Married)                                             |
 | `Region`           | UK region of the customer                                                                    |
@@ -38,7 +38,7 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 1. **Data cleaning**
    - Checked every column for missing values (`isnull().sum()`); only `Amount_GBP` had gaps
    - Removed rows with missing amounts (12 rows, about 0.1%)
-   - Converted `Amount_GBP` to an integer data type
+   - Verified and retained `Amount_GBP` as a `float64` data type to preserve exact decimal values (pence) and ensure accurate        total revenue calculations.
    - Noted that `Marital_Status` is stored as 0/1 with no labels, so 0 = Unmarried and 1 = Married is assumed
 2. **Exploratory data analysis**
    - Gender, age group and marital status
@@ -52,9 +52,9 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 - Women account for about **70%** of total spending.
 - The **26-35** age group spends the most of any age band.
 - **London, the West Midlands and the South East** have the highest sales.
-- **Food, Clothing & Apparel, Electronics & Gadgets and Footwear** are the top product categories.
+- **Food, Clothing & Apparel, Electronics & Gadgets and Footwear & Shoes** are the top product categories.
 - Unmarried women aged 26-35 are the largest customer segment (about 17% of revenue, versus about 12% for married women of the same age), mainly buying Food, Footwear and Clothing & Apparel. (`Marital_Status`: 0 = Unmarried, 1 = Married, assumed.)
-- **IT, Healthcare, Aviation and Banking** are the top four occupations by revenue (13.9%, 12.3%, 11.9% and 10.1%).
+- **IT Sector, Healthcare, Aviation and Banking** are the top four occupations by revenue (13.9%, 12.3%, 11.9% and 10.1%).
 
 ## Conclusion
 
