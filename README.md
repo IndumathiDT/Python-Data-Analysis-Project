@@ -12,13 +12,13 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 
 | Column             | Description                                                                                  |
 | ------------------ | -------------------------------------------------------------------------------------------- |
-| `User_ID`          | Unique customer ID                                                                           |
+| `User_ID`          | Customer ID                                                                                  |
 | `Customer_Name`    | Customer first name                                                                          |
 | `Product_ID`       | Unique product ID                                                                            |
 | `Gender`           | Female / Male                                                                                |
 | `Age_Group`        | Age band (0-17, 18-25, 26-35, 36-45, 46-50, 51-55, 55+)                                      |
 | `Age`              | Customer age                                                                                 |
-| `Marital_Status`   | Married / Unmarried                                                                          |
+| `Marital_Status`   | Coded 0 / 1 (assumed 0 = Unmarried, 1 = Married)                                             |
 | `Region`           | UK region of the customer                                                                    |
 | `Zone`             | Wider area (Southern England, Midlands, Northern England, Scotland, Wales, Northern Ireland) |
 | `Occupation`       | Customer's sector                                                                            |
@@ -36,10 +36,10 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 ## Steps
 
 1. **Data cleaning**
-   - Dropped completely empty columns
+   - Checked every column for missing values (`isnull().sum()`); only `Amount_GBP` had gaps
    - Removed rows with missing amounts (12 rows, about 0.1%)
-   - Checked for duplicates and stray whitespace in text columns
-   - Converted codes to readable labels (e.g. `Marital_Status`, `Gender`) and fixed data types
+   - Converted `Amount_GBP` to an integer data type
+   - Noted that `Marital_Status` is stored as 0/1 with no labels, so 0 = Unmarried and 1 = Married is assumed
 2. **Exploratory data analysis**
    - Gender, age group and marital status
    - Region and zone
@@ -53,7 +53,7 @@ This project cleans and analyses a dataset of 11,000+ customer orders, covering 
 - The **26-35** age group spends the most of any age band.
 - **London, the West Midlands and the South East** have the highest sales.
 - **Food, Clothing & Apparel, Electronics & Gadgets and Footwear** are the top product categories.
-- Unmarried women aged 26-35 are the largest customer segment (about 17% of revenue, versus about 12% for married women of the same age), mainly buying Food, Footwear and Clothing & Apparel. (`Marital_Status` 0 = Unmarried, 1 = Married(assumed)).
+- Unmarried women aged 26-35 are the largest customer segment (about 17% of revenue, versus about 12% for married women of the same age), mainly buying Food, Footwear and Clothing & Apparel. (`Marital_Status`: 0 = Unmarried, 1 = Married, assumed.)
 - **IT, Healthcare, Aviation and Banking** are the top four occupations by revenue (13.9%, 12.3%, 11.9% and 10.1%).
 
 ## Conclusion
@@ -70,3 +70,9 @@ jupyter notebook
 ```
 
 Then open the notebook and run the cells from top to bottom (**Kernel > Restart & Run All**).
+
+## Possible Next Steps
+
+- Add a time-based analysis if order dates become available
+- Build a simple dashboard for the main charts
+- Test whether the spending differences between segments are statistically significant
